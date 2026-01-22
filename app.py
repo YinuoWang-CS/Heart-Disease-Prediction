@@ -12,12 +12,23 @@ st.set_page_config(page_title="Heart Attack Detection System (Full Logic Version
 @st.cache_resource
 def load_resources():
     try:
-        # Load trained models
-        ann = joblib.load('ann_model.joblib')
-        dt = joblib.load('dt_model.joblib')
-        svm = joblib.load('heart_disease_model.pkl')  # SVM model
+        # Load the ONLY model we have uploaded (SVM)
+        # We use this same model for 'ann' and 'dt' variables to prevent crashing
+        main_model = joblib.load('heart_disease_model.pkl')
+        
+        ann = main_model  # Placeholder
+        dt = main_model   # Placeholder
+        svm = main_model  # The real SVM model
+        
         scaler = joblib.load('scaler.pkl')
-        features = joblib.load('top_features.joblib')
+        
+        # Hardcode the feature list to avoid needing 'top_features.joblib'
+        # These are the 16 features we selected
+        features = ['GeneralHealth', 'ChestScan', 'AgeCategory', 'HadStroke', 'HadAngina', 
+                   'RemovedTeeth', 'Sex', 'HadArthritis', 'DifficultyErrands', 
+                   'DeafOrHardOfHearing', 'HadKidneyDisease', 'HadDiabetes', 
+                   'PhysicalHealthDays', 'HadCOPD', 'DifficultyWalking', 'PneumoVaxEver']
+                   
         return ann, dt, svm, scaler, features
     except Exception as e:
         st.error(f"Failed to load resources: {e}")
